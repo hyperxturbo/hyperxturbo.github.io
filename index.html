@@ -64,37 +64,19 @@
 <div style="max-width:860px;margin:18px auto;padding:16px;background:#0a0f18;border:1px solid #1e293b;border-radius:16px;color:#94a3b8;font-size:0.85rem;line-height:1.6;">
   <strong style="color:#00E5FF;">Supported Games &amp; Pro Tools:</strong> Free Fire Lag Fix &amp; Headshot Aim+ • PUBG Mobile 90FPS &amp; 120FPS Unlocker • Roblox FPS Booster • COD Mobile Zero-Lag • Mobile Legends • Standoff 2 • Real-Time Gaming Voice Changer • إزالة اللاج والتقطيع في فري فاير وببجي وروبلوكس • جيم تيربو بدون روت
 </div>
-<div style="max-width:860px;margin:24px auto;padding:22px;background:#0d121d;border:2px solid #00E5FF;border-radius:20px;text-align:left;animation:rgbGlow 4s infinite linear;">
-  <h2 style="color:#00E5FF;margin-top:0;text-align:center;">Player Reviews &amp; Community Feedback</h2>
-  <div id="reviews-list" style="display:grid;gap:12px;margin-bottom:18px;">
-    <div style="background:#06080D;padding:14px;border-radius:14px;border:1px solid #1e293b;">
-      <strong style="color:#FF1744;">@LucasGamer_BR</strong> <span style="color:#FFD600;">★★★★★</span>
-      <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.92rem;">Rodando liso no Free Fire sem travar! O painel flutuante de FPS e limpeza de RAM ajuda demais.</p>
-    </div>
-    <div style="background:#06080D;padding:14px;border-radius:14px;border:1px solid #1e293b;">
-      <strong style="color:#00E5FF;">@Ahmed_ProFF</strong> <span style="color:#FFD600;">★★★★★</span>
-      <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.92rem;">أفضل جيم تيربو جربته بدون روت، خفيف جداً على البطارية ومؤشر التصويب مرتب وواضح.</p>
-    </div>
-  </div>
-  <div style="background:#06080D;padding:16px;border-radius:16px;border:1px solid #1e293b;">
-    <h3 style="color:#fff;margin:0 0 10px;font-size:1rem;">Leave a Review or Suggestion for v5.1</h3>
-    <input id="rev-name" type="text" placeholder="Your Nickname (e.g. GamerX)" style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:10px;border:1px solid #334155;background:#0d121d;color:#fff;">
-    <textarea id="rev-text" rows="3" placeholder="Write your feedback or feature request..." style="width:100%;box-sizing:border-box;padding:10px;margin-bottom:10px;border-radius:10px;border:1px solid #334155;background:#0d121d;color:#fff;"></textarea>
-    <button onclick="addReview()" style="padding:12px 26px;border:none;border-radius:24px;background:linear-gradient(90deg,#FF1744,#00E5FF);color:#fff;font-weight:bold;cursor:pointer;">Post Review</button>
-  </div>
+
+<div style="max-width:860px;margin:24px auto;padding:22px;background:#0d121d;border:2px solid #00E5FF;border-radius:20px;text-align:center;">
+  <h2 style="color:#00E5FF;margin-top:0;">Community Reviews &amp; Suggestions</h2>
+  <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:16px;">Leave your review, device model, or feature request for HYPER X TURBO v5.1 below:</p>
+  <script src="https://utteranc.es"
+          repo="hyperxturbo/hyperxturbo.github.io"
+          issue-term="pathname"
+          label="player-review"
+          theme="github-dark"
+          crossorigin="anonymous"
+          async>
+  </script>
 </div>
-<script>
-function addReview() {
-  var n = document.getElementById("rev-name").value.trim() || "Player";
-  var t = document.getElementById("rev-text").value.trim();
-  if (!t) return;
-  var box = document.createElement("div");
-  box.style.cssText = "background:#06080D;padding:14px;border-radius:14px;border:1px solid #00E5FF;";
-  box.innerHTML = "<strong style="color:#00E5FF;">@" + n.replace(/</g,"&lt;") + "</strong> <span style="color:#FFD600;">★★★★★</span><p style="margin:6px 0 0;color:#cbd5e1;font-size:0.92rem;">" + t.replace(/</g,"&lt;") + "</p>";
-  document.getElementById("reviews-list").prepend(box);
-  document.getElementById("rev-text").value = "";
-}
-</script>
 <footer>© 2026 HYPER X TURBO • Official Release Portal • <a href="privacy.html" style="color:#00E5FF;">Privacy Policy</a></footer>
 <script data-cfasync="false" src="https://bellnewyork.org/14/39c75f4e25d26bff325567c436ea2a62"></script>
 </body>
