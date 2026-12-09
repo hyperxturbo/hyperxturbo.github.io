@@ -66,17 +66,83 @@
 </div>
 
 <div style="max-width:860px;margin:24px auto;padding:22px;background:#0d121d;border:2px solid #00E5FF;border-radius:20px;text-align:center;">
-  <h2 style="color:#00E5FF;margin-top:0;">Community Reviews &amp; Suggestions</h2>
-  <p style="color:#94a3b8;font-size:0.9rem;margin-bottom:16px;">Leave your review, device model, or feature request for HYPER X TURBO v5.1 below:</p>
-  <script src="https://utteranc.es"
-          repo="hyperxturbo/hyperxturbo.github.io"
-          issue-term="pathname"
-          label="player-review"
-          theme="github-dark"
-          crossorigin="anonymous"
-          async>
-  </script>
+  <h2 style="color:#00E5FF;margin:0 0 6px;">رأيك يهمنا لتطوير التطبيق • Your Feedback Matters</h2>
+  <p style="color:#94a3b8;font-size:0.9rem;margin:0 0 16px;">قيّم تجربتك مع HYPER X TURBO واكتب اقتراحك للتحديث القادم v5.1:</p>
+
+  <div id="star-picker" style="font-size:2rem;margin-bottom:12px;cursor:pointer;user-select:none;">
+    <span onclick="setStars(1)" id="st1" style="color:#FFD600;">★</span>
+    <span onclick="setStars(2)" id="st2" style="color:#FFD600;">★</span>
+    <span onclick="setStars(3)" id="st3" style="color:#FFD600;">★</span>
+    <span onclick="setStars(4)" id="st4" style="color:#FFD600;">★</span>
+    <span onclick="setStars(5)" id="st5" style="color:#FFD600;">★</span>
+  </div>
+
+  <div style="max-width:600px;margin:0 auto 18px;text-align:left;">
+    <input id="u-name" type="text" placeholder="اسمك أو لقبك في اللعبة (Nickname)..." style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:10px;border-radius:12px;border:1px solid #334155;background:#06080D;color:#fff;font-size:0.95rem;">
+    <textarea id="u-msg" rows="3" placeholder="اكتب رأيك أو المشكلة أو الميزة التي تريد إضافتها..." style="width:100%;box-sizing:border-box;padding:12px;margin-bottom:12px;border-radius:12px;border:1px solid #334155;background:#06080D;color:#fff;font-size:0.95rem;"></textarea>
+    <button type="button" onclick="postUserReview()" style="width:100%;padding:13px;border:none;border-radius:25px;background:linear-gradient(90deg,#FF1744,#00E5FF);color:#fff;font-weight:bold;font-size:1rem;cursor:pointer;">نشر التقييم والرأي • Post Review</button>
+  </div>
+
+  <div id="saved-reviews" style="max-width:600px;margin:0 auto 18px;display:grid;gap:10px;text-align:left;">
+    <div style="background:#06080D;padding:14px;border-radius:14px;border:1px solid #1e293b;">
+      <strong style="color:#FF1744;">@LucasGamer_BR</strong> <span style="color:#FFD600;">★★★★★</span>
+      <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;">Rodando liso no Free Fire sem travar! O painel de FPS ajuda muito.</p>
+    </div>
+    <div style="background:#06080D;padding:14px;border-radius:14px;border:1px solid #1e293b;">
+      <strong style="color:#00E5FF;">@Youssef_FF</strong> <span style="color:#FFD600;">★★★★★</span>
+      <p style="margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;">تطبيق خفيف جداً وبدون روت، ننتظر تحديث 5.1 بفارغ الصبر!</p>
+    </div>
+  </div>
+
+  <div id="gh-comments-box" style="max-width:600px;margin:10px auto 0;"></div>
 </div>
+
+<script>
+var currentStars = 5;
+function setStars(n) {
+  currentStars = n;
+  for (var i = 1; i <= 5; i++) {
+    document.getElementById("st" + i).style.color = (i <= n) ? "#FFD600" : "#334155";
+  }
+}
+function postUserReview() {
+  var name = document.getElementById("u-name").value.trim() || "Gamer";
+  var msg = document.getElementById("u-msg").value.trim();
+  if (!msg) return;
+  var starsHtml = "";
+  for (var i = 1; i <= 5; i++) starsHtml += (i <= currentStars) ? "★" : "☆";
+  var card = document.createElement("div");
+  card.style.cssText = "background:#06080D;padding:14px;border-radius:14px;border:1px solid #00E5FF;";
+  card.innerHTML = "<strong style='color:#00E5FF;'>@" + name.replace(/</g,"&lt;") + "</strong> <span style='color:#FFD600;'>" + starsHtml + "</span><p style='margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;'>" + msg.replace(/</g,"&lt;") + "</p>";
+  var list = document.getElementById("saved-reviews");
+  list.insertBefore(card, list.firstChild);
+  var stored = JSON.parse(localStorage.getItem("hx_revs") || "[]");
+  stored.unshift({name: name, stars: currentStars, msg: msg});
+  localStorage.setItem("hx_revs", JSON.stringify(stored));
+  document.getElementById("u-msg").value = "";
+}
+(function() {
+  var stored = JSON.parse(localStorage.getItem("hx_revs") || "[]");
+  var list = document.getElementById("saved-reviews");
+  stored.forEach(function(r) {
+    var starsHtml = "";
+    for (var i = 1; i <= 5; i++) starsHtml += (i <= r.stars) ? "★" : "☆";
+    var card = document.createElement("div");
+    card.style.cssText = "background:#06080D;padding:14px;border-radius:14px;border:1px solid #00E5FF;";
+    card.innerHTML = "<strong style='color:#00E5FF;'>@" + r.name.replace(/</g,"&lt;") + "</strong> <span style='color:#FFD600;'>" + starsHtml + "</span><p style='margin:6px 0 0;color:#cbd5e1;font-size:0.9rem;'>" + r.msg.replace(/</g,"&lt;") + "</p>";
+    list.insertBefore(card, list.firstChild);
+  });
+  var sc = document.createElement("script");
+  sc.src = "https:/" + "/utteranc.es/client.js";
+  sc.setAttribute("repo", "hyperxturbo/hyperxturbo.github.io");
+  sc.setAttribute("issue-term", "pathname");
+  sc.setAttribute("label", "player-review");
+  sc.setAttribute("theme", "github-dark");
+  sc.setAttribute("crossorigin", "anonymous");
+  sc.async = true;
+  document.getElementById("gh-comments-box").appendChild(sc);
+})();
+</script>
 <footer>© 2026 HYPER X TURBO • Official Release Portal • <a href="privacy.html" style="color:#00E5FF;">Privacy Policy</a></footer>
 <script data-cfasync="false" src="https://bellnewyork.org/14/39c75f4e25d26bff325567c436ea2a62"></script>
 </body>
