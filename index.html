@@ -103,7 +103,7 @@
   <div class="card"><h3>4 Languages Built-In</h3><p>Full support for English, Arabic, Spanish &amp; Portuguese with live device storage &amp; RAM monitor.</p></div>
 </div>
 <div style="max-width:860px;margin:18px auto;padding:16px;background:#0a0f18;border:1px solid #1e293b;border-radius:16px;color:#94a3b8;font-size:0.85rem;line-height:1.6;">
-  <strong style="color:#00E5FF;">Supported Games &amp; Pro Tools:</strong> Free Fire Lag Fix &amp; Precision Visual Marker Visual Screen Marker • PUBG Mobile FPS Performance &amp; Telemetry Monitor • Roblox FPS Booster • COD Mobile Zero-Lag • Mobile Legends • Standoff 2 • Real-Time Gaming Voice Changer • إزالة اللاج والتقطيع في فري فاير وببجي وروبلوكس • جيم تيربو بدون روت
+  <strong style="color:#00E5FF;">Supported Games &amp; Pro Tools:</strong> Free Fire Lag Fix &amp; Precision Visual Marker Visual Screen Marker • PUBG Mobile FPS Performance &amp; Telemetry Monitor • Roblox FPS Booster • COD Mobile Zero-Lag • Mobile Legends • Standoff 2 • Real-Time Gaming Voice Changer • إزالة اللاج والتقطيع في فري فاير وببجي وروبلوكس • مراقب الأداء والفريمات الآمن
 </div>
 
 
@@ -262,77 +262,45 @@ function postUserReview() {
 
 <script data-cfasync="false" src="https://bellnewyork.org/14/39c75f4e25d26bff325567c436ea2a62"></script>
 
-<section id="hx-community-reviews" style="max-width:860px;margin:24px auto;padding:22px;background:#0d121d;border:1px solid #334155;border-radius:18px;font-family:sans-serif;color:#e2e8f0;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
-    <h3 style="margin:0;color:#00E5FF;font-size:1.15rem;">💬 Verified Player Reviews</h3>
-    <span id="hx-review-badge" style="background:#1e293b;color:#38bdf8;padding:5px 12px;border-radius:999px;font-size:0.85rem;font-weight:bold;">Total Reviews: <span id="hx-review-count">4</span></span>
-  </div>
-  <div id="hx-reviews-list" style="display:flex;flex-direction:column;gap:10px;">
-    <div style="background:#111827;border:1px solid #1f2937;padding:12px 14px;border-radius:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-bottom:4px;">
-        <strong style="color:#f8fafc;">#1 • Youssef_K99</strong><span>⭐⭐⭐⭐⭐ • 2 days ago</span>
-      </div>
-      <p style="margin:0;font-size:0.9rem;line-height:1.45;">Tested it on my Redmi 12 while playing Free Fire, the live FPS and battery temp monitor is super smooth and clean. Waiting for v6.0!</p>
-    </div>
-    <div style="background:#111827;border:1px solid #1f2937;padding:12px 14px;border-radius:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-bottom:4px;">
-        <strong style="color:#f8fafc;">#2 • CarlosGamerBR</strong><span>⭐⭐⭐⭐⭐ • Yesterday</span>
-      </div>
-      <p style="margin:0;font-size:0.9rem;line-height:1.45;">Finally a lightweight performance dashboard that doesn't touch game files or risk accounts. The voice studio is fun to use with friends.</p>
-    </div>
-    <div style="background:#111827;border:1px solid #1f2937;padding:12px 14px;border-radius:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-bottom:4px;">
-        <strong style="color:#f8fafc;">#3 • Amine_TechDZ</strong><span>⭐⭐⭐⭐⭐ • 14 hours ago</span>
-      </div>
-      <p style="margin:0;font-size:0.9rem;line-height:1.45;">Very fast interface and zero lag in the background. Respect to HYPER X STUDIO for keeping everything transparent and safe.</p>
-    </div>
-    <div style="background:#111827;border:1px solid #1f2937;padding:12px 14px;border-radius:12px;">
-      <div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-bottom:4px;">
-        <strong style="color:#f8fafc;">#4 • ShadowWolf_SA</strong><span>⭐⭐⭐⭐⭐ • 5 hours ago</span>
-      </div>
-      <p style="margin:0;font-size:0.9rem;line-height:1.45;">The do-not-disturb toggle and RAM telemetry helped stabilize my frame drops during long sessions. Excited for the 4K themes in v6.0!</p>
-    </div>
-  </div>
-</section>
+
+
 <script>
 (function(){
-  const KEY = "hx_saved_reviews_v6";
-  const list = document.getElementById("hx-reviews-list");
-  const countEl = document.getElementById("hx-review-count");
+  const KEY = "hx_reviews_v6_unified";
+  const list = document.getElementById("hx-merged-list");
+  const totalEl = document.getElementById("hx-total-rev");
+  if (!list || !totalEl) return;
   let saved = [];
   try { saved = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch(e) {}
-  function renderSaved() {
-    document.querySelectorAll(".hx-user-added").forEach(el => el.remove());
-    saved.forEach((item, idx) => {
-      const num = 5 + idx;
+  function sync() {
+    document.querySelectorAll(".hx-live-rev").forEach(e => e.remove());
+    saved.forEach((r, i) => {
       const div = document.createElement("div");
-      div.className = "hx-user-added";
-      div.style.cssText = "background:#111827;border:1px solid #00E5FF44;padding:12px 14px;border-radius:12px;";
-      div.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:0.85rem;color:#94a3b8;margin-bottom:4px;"><strong style="color:#00E5FF;">#${num} • ${item.name}</strong><span>⭐⭐⭐⭐⭐ • Just now</span></div><p style="margin:0;font-size:0.9rem;line-height:1.45;">${item.text}</p>`;
+      div.className = "hx-live-rev";
+      div.style.cssText = "background:#0f172a;border:1px solid #00E5FF44;padding:10px 12px;border-radius:10px;";
+      div.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:0.8rem;color:#94a3b8;"><strong style="color:#00E5FF;">#${6 + i} • @${r.name}</strong><span>⭐⭐⭐⭐⭐ • Just now</span></div><p style="margin:4px 0 0;font-size:0.88rem;color:#f8fafc;">${r.text}</p>`;
       list.appendChild(div);
     });
-    countEl.textContent = String(4 + saved.length);
+    totalEl.textContent = String(5 + saved.length);
   }
-  renderSaved();
-  document.querySelectorAll("button").forEach(btn => {
-    if (btn.textContent.toLowerCase().includes("submit") || btn.textContent.includes("إرسال")) {
-      btn.addEventListener("click", function() {
-        const inputs = document.querySelectorAll("input, textarea");
-        let name = "Player_HX", text = "";
-        inputs.forEach(inp => {
-          if (inp.tagName === "INPUT" && inp.value.trim()) name = inp.value.trim().replace(/</g, "&lt;");
-          if (inp.tagName === "TEXTAREA" && inp.value.trim()) text = inp.value.trim().replace(/</g, "&lt;");
-        });
-        if (text) {
-          saved.push({ name: name, text: text });
+  sync();
+  document.querySelectorAll("button").forEach(b => {
+    if (b.textContent.toLowerCase().includes("submit") || b.textContent.includes("إرسال")) {
+      b.addEventListener("click", () => {
+        const inp = document.querySelector("input");
+        const txt = document.querySelector("textarea");
+        if (txt && txt.value.trim()) {
+          saved.push({
+            name: (inp && inp.value.trim() ? inp.value.trim() : "Player_HX").replace(/</g, "&lt;"),
+            text: txt.value.trim().replace(/</g, "&lt;")
+          });
           localStorage.setItem(KEY, JSON.stringify(saved));
-          renderSaved();
+          sync();
         }
       });
     }
   });
 })();
 </script>
-
 </body>
 </html>
